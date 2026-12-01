@@ -2,7 +2,7 @@ public class SensorParticulas extends Sensor{
 public SensorParticulas(String id, String ubicacion){
         super(id, ubicacion);
     }
-
+//este es un comentario de prueba 
 @Override 
     protected void validarLectura(double valor){
     if(valor < 0){
