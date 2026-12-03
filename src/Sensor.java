@@ -1,13 +1,15 @@
-public abstract class Sensor implements Conectado{
+public abstract class Sensor implements Conectable{
 
     private String id;
     private String ubicacion;
-    private boolean estadoConexion;
+    public boolean estadoConexion;
     private Double ultimaLectura;
+    protected ManejarArchivos manejador;
         
-    public Sensor(String id, String ubicacion){
+    public Sensor(String id, String ubicacion, ManejarArchivos manejador){
         this.id = id;
         this.ubicacion = ubicacion;
+        this.manejador = manejador;
         this.estadoConexion = false;
         this.ultimaLectura = 0.0;     
 
@@ -24,15 +26,6 @@ public void desconectar(){
 estadoConexion = false;
 System.out.println("El sensor esta desconectado");
 }
-
-@Override
-public double enviarDatos(){
-if(estadoConexion){
-    System.out.println("Datos enviados correctamente");
-} else{
-    throw new IllegalStateException("No existe una conexion");
-} 
- }
 
 public String getId(){
  return id;
